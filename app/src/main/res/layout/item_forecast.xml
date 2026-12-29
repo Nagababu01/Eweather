@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="#FFFFFF"
+    android:layout_margin="8dp">
+
+    <!-- Day -->
+    <TextView
+        android:id="@+id/day_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Day"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FF6347" />
+
+    <!-- Emotion -->
+    <TextView
+        android:id="@+id/emotion_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Emotion: Happy"
+        android:textSize="16sp"
+        android:textColor="#333333"
+        android:layout_marginTop="4dp" />
+
+    <!-- Weather -->
+    <TextView
+        android:id="@+id/weather_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Weather: Sunny"
+        android:textSize="14sp"
+        android:textColor="#666666"
+        android:layout_marginTop="4dp" />
+
+    <!-- Advice -->
+    <TextView
+        android:id="@+id/advice_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tip: Share your joy"
+        android:textSize="13sp"
+        android:textColor="#999999"
+        android:layout_marginTop="4dp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+</LinearLayout>

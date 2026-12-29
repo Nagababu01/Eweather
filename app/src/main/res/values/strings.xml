@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emotional Weather</string>
+    <string name="refresh">Refresh</string>
+    <string name="emotion">Emotion</string>
+    <string name="weather">Weather</string>
+    <string name="intensity">Intensity</string>
+    <string name="forecast">7-Day Forecast</string>
+</resources>

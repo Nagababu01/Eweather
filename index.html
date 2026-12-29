@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emotional Weather — transform your emotional states into living weather metaphors with intensity gauges, 7-day forecasts, mood check-ins, trend analytics, and personalized wellness advice.">
+  <meta name="theme-color" content="#FFD700" id="theme-color-meta">
+  <title>Emotional Weather — Inner Climate Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFD700'/%3E%3Cpath d='M20 42h24a8 8 0 0 0 1-15.9A11 11 0 0 0 24 24a9 9 0 0 0-4 18Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Living Atmospheric Sky Backdrop -->
+  <div class="atmosphere" id="atmosphere" aria-hidden="true">
+    <div class="atmosphere-gradient"></div>
+    <div class="atmosphere-orb orb-1"></div>
+    <div class="atmosphere-orb orb-2"></div>
+    <canvas class="atmosphere-canvas" id="atmosphere-canvas"></canvas>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#forecast" class="brand" data-nav="forecast" aria-label="Emotional Weather Home">
+        <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Emotional Weather</span>
+          <span class="brand-sub">Inner Climate Forecast</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-pill is-active" data-tab="forecast" type="button">Forecast</button>
+        <button class="nav-pill" data-tab="checkin" type="button">Check-In</button>
+        <button class="nav-pill" data-tab="history" type="button">History</button>
+        <button class="nav-pill" data-tab="emotions" type="button">Emotions</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme"></button>
+        <button class="icon-btn" id="share-btn" type="button" aria-label="Share current emotional weather" title="Copy summary"></button>
+        <button class="btn btn-primary" id="refresh-btn" type="button">
+          <span class="btn-icon" id="refresh-icon" aria-hidden="true"></span>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW: FORECAST ==================== -->
+    <section class="view is-active" id="view-forecast" aria-labelledby="hero-emotion-title">
+      <!-- Hero Grid -->
+      <div class="hero-grid">
+        <!-- Current Emotional Weather Card -->
+        <article class="glass-card hero-card" id="current-weather-card">
+          <div class="hero-card-top">
+            <div class="status-meta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="weather-source-label">Current Forecast</span>
+              <span class="meta-sep">•</span>
+              <time id="weather-timestamp">Just now</time>
+            </div>
+            <span class="hex-badge" id="weather-hex-badge" title="Emotion color code">#FFD700</span>
+          </div>
+
+          <div class="hero-main">
+            <div class="hero-icon-stage" id="hero-icon-stage" aria-hidden="true"></div>
+            <div class="hero-info">
+              <p class="hero-weather-type" id="hero-weather-type">Sunny</p>
+              <h1 class="hero-emotion" id="hero-emotion-title">Happy</h1>
+              <p class="hero-description" id="hero-description">Your emotional climate is uplifting</p>
+              <p class="hero-tagline" id="hero-tagline">Bright skies & warm radiance</p>
+            </div>
+            <div class="hero-gauge" id="hero-gauge" aria-label="Emotional intensity gauge"></div>
+          </div>
+
+          <div class="intensity-bar-wrap">
+            <div class="intensity-bar-header">
+              <span>Emotional Intensity</span>
+              <span>
+                <strong id="hero-intensity-band">Balanced</strong>
+                <span class="mono" id="hero-intensity-value">72%</span>
+              </span>
+            </div>
+            <div class="intensity-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" id="hero-intensity-track">
+              <div class="intensity-fill" id="hero-intensity-fill"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Column: Advice + Quick Mood Switch -->
+        <div class="hero-side">
+          <article class="glass-card advice-card">
+            <div class="card-eyebrow">
+              <span id="advice-sparkle" aria-hidden="true"></span>
+              <span>Personalized Guidance</span>
+            </div>
+            <p class="advice-quote" id="hero-advice">Share your joy with others and spread positivity!</p>
+
+            <div class="wellness-grid" id="hero-wellness-list"></div>
+
+            <div class="advice-footer">
+              <div class="micro-stat">
+                <span class="micro-label">Breathing</span>
+                <span class="micro-value" id="hero-breathing">4-4 Energizing Box Breath</span>
+              </div>
+              <div class="micro-stat">
+                <span class="micro-label">Soundscape</span>
+                <span class="micro-value" id="hero-playlist">Warm Acoustic & Indie Pop</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card quick-mood-card">
+            <div class="card-header-inline">
+              <h2 class="card-title-sm">Shift Your Sky</h2>
+              <button class="text-link" type="button" data-go-tab="checkin">Full check-in →</button>
+            </div>
+            <div class="mood-chip-grid" id="quick-mood-chips" role="group" aria-label="Quick emotion selector"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- KPI / Trend Strip -->
+      <div class="stats-strip" aria-label="Emotional weather metrics">
+        <div class="glass-card stat-card">
+          <span class="stat-label">Emotional Trend</span>
+          <strong class="stat-value stat-value-trend" id="stat-trend">Insufficient data</strong>
+          <span class="stat-hint" id="stat-trend-hint">Log check-ins to track shifts</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Average Intensity</span>
+          <strong class="stat-value mono" id="stat-avg-intensity">—</strong>
+          <span class="stat-hint">Across recorded snapshots</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Dominant Climate</span>
+          <strong class="stat-value" id="stat-dominant">—</strong>
+          <span class="stat-hint" id="stat-dominant-hint">Most frequent emotion</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Check-In Streak</span>
+          <strong class="stat-value mono" id="stat-streak">0 days</strong>
+          <span class="stat-hint" id="stat-total-entries">0 entries logged</span>
+        </div>
+      </div>
+
+      <!-- 7-Day Forecast -->
+      <section class="section-block" aria-labelledby="forecast-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="forecast-heading">7-Day Emotional Forecast</h2>
+            <p class="section-subtitle">Click any day to inspect its full weather reading, advice, and wellness cues.</p>
+          </div>
+          <button class="btn btn-ghost" id="regen-forecast-btn" type="button">Regenerate Week</button>
+        </div>
+        <div class="forecast-grid" id="forecast-grid" role="list"></div>
+      </section>
+
+      <!-- Analytics Row -->
+      <section class="section-block analytics-grid" aria-label="Emotional analytics">
+        <article class="glass-card chart-card">
+          <div class="card-header-inline">
+            <div>
+              <h2 class="card-title">7-Day Intensity Curve</h2>
+              <p class="card-subtitle">Predicted emotional temperature across the upcoming week</p>
+            </div>
+            <span class="pill-soft" id="forecast-avg-badge">Avg —%</span>
+          </div>
+          <div class="chart-container" id="forecast-chart"></div>
+        </article>
+
+        <article class="glass-card chart-card">
+          <div class="card-header-inline">
+            <div>
+              <h2 class="card-title">Emotion Spectrum</h2>
+              <p class="card-subtitle">Frequency distribution from your saved emotional log</p>
+            </div>
+            <button class="text-link" type="button" data-go-tab="history">View log →</button>
+          </div>
+          <div class="distribution-container" id="distribution-chart"></div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW: CHECK-IN ==================== -->
+    <section class="view" id="view-checkin" aria-labelledby="checkin-heading">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title page-title" id="checkin-heading">Log How You Feel</h1>
+          <p class="section-subtitle">Record your current emotion, intensity, activities, and a brief reflection to update your live sky and trend line.</p>
+        </div>
+      </div>
+
+      <div class="checkin-layout">
+        <form class="glass-card checkin-form" id="checkin-form">
+          <div class="form-group">
+            <label class="form-label">1. Choose Your Emotion</label>
+            <div class="emotion-select-grid" id="checkin-emotion-grid" role="radiogroup" aria-label="Select your emotion"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-header">
+              <label class="form-label" for="checkin-intensity">2. Intensity Level ("Emotional Temperature")</label>
+              <span class="slider-readout">
+                <strong class="mono" id="checkin-intensity-val">65%</strong>
+                <span class="pill-soft" id="checkin-intensity-band">Elevated</span>
+              </span>
+            </div>
+            <input type="range" id="checkin-intensity" name="intensity" min="1" max="100" value="65" class="intensity-slider">
+            <div class="slider-ticks" aria-hidden="true">
+              <span>1% Quiet</span>
+              <span>50% Balanced</span>
+              <span>100% Peak</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3. What Influenced Your Weather? <span class="label-optional">(Optional)</span></label>
+            <div class="tag-grid" id="checkin-activity-tags" role="group" aria-label="Activity tags"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="checkin-note">4. Journal Note <span class="label-optional">(Optional)</span></label>
+            <textarea id="checkin-note" name="note" rows="3" maxlength="320" placeholder="Capture what's shaping your emotional sky today..."></textarea>
+            <div class="char-counter mono"><span id="note-char-count">0</span> / 320</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Save Check-In & Update Sky</button>
+            <button type="button" class="btn btn-ghost" id="checkin-random-btn">Surprise Me</button>
+          </div>
+        </form>
+
+        <!-- Live Preview Card -->
+        <aside class="glass-card checkin-preview" aria-label="Live check-in preview">
+          <div class="card-eyebrow">Live Weather Preview</div>
+          <div class="preview-icon" id="preview-icon"></div>
+          <p class="preview-weather" id="preview-weather">Partly Cloudy</p>
+          <h2 class="preview-emotion" id="preview-emotion">Calm</h2>
+          <p class="preview-desc" id="preview-desc">Calm emotional seas</p>
+          <div class="preview-divider"></div>
+          <div class="preview-advice-block">
+            <span class="micro-label">Tailored Advice</span>
+            <p id="preview-advice">Perfect time to tackle important tasks.</p>
+          </div>
+          <div class="preview-color-row">
+            <span class="color-swatch" id="preview-swatch"></span>
+            <span class="mono" id="preview-hex">#87CEEB</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: HISTORY ==================== -->
+    <section class="view" id="view-history" aria-labelledby="history-heading">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title page-title" id="history-heading">Emotional History & Journal</h1>
+          <p class="section-subtitle">Stored locally in your browser. Filter, search, analyze, or export your emotional weather timeline.</p>
+        </div>
+        <div class="header-button-group">
+          <button class="btn btn-ghost" id="export-csv-btn" type="button">
+            <span class="btn-icon" id="export-icon" aria-hidden="true"></span>
+            <span>Export CSV</span>
+          </button>
+          <button class="btn btn-danger-ghost" id="clear-history-btn" type="button">
+            <span class="btn-icon" id="clear-icon" aria-hidden="true"></span>
+            <span>Clear Log</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent History Trend Chart -->
+      <article class="glass-card chart-card history-chart-card">
+        <div class="card-header-inline">
+          <div>
+            <h2 class="card-title">Logged Intensity Timeline</h2>
+            <p class="card-subtitle" id="history-trend-summary">Showing recent check-ins and snapshots</p>
+          </div>
+          <span class="pill-soft" id="history-count-pill">0 entries</span>
+        </div>
+        <div class="chart-container" id="history-chart"></div>
+      </article>
+
+      <!-- Filters -->
+      <div class="filter-bar glass-card">
+        <div class="search-field">
+          <span class="search-icon" id="search-icon" aria-hidden="true"></span>
+          <input type="search" id="history-search" placeholder="Search notes, emotions, or activities..." aria-label="Search history">
+        </div>
+        <select id="history-emotion-filter" class="filter-select" aria-label="Filter by emotion">
+          <option value="all">All Emotions</option>
+        </select>
+        <select id="history-source-filter" class="filter-select" aria-label="Filter by source">
+          <option value="all">All Sources</option>
+          <option value="checkin">Check-Ins Only</option>
+          <option value="generated">Generated Only</option>
+        </select>
+      </div>
+
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+    <!-- ==================== VIEW: EMOTIONS ATLAS ==================== -->
+    <section class="view" id="view-emotions" aria-labelledby="emotions-heading">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title page-title" id="emotions-heading">Emotion → Weather Atlas</h1>
+          <p class="section-subtitle">All 10 core emotional weather states mapped from the EmotionalWeatherApp engine. Select any card to preview its atmosphere live.</p>
+        </div>
+      </div>
+
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item is-active" data-tab="forecast" type="button">
+      <span>Forecast</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="checkin" type="button">
+      <span>Check-In</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="history" type="button">
+      <span>History</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="emotions" type="button">
+      <span>Emotions</span>
+    </button>
+  </nav>
+
+  <!-- Day / Detail Modal -->
+  <div class="modal-backdrop" id="day-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel glass-card">
+      <button class="modal-close icon-btn" id="modal-close-btn" type="button" aria-label="Close details"></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Emotional Weather</strong> — Inner Climate Forecast &amp; Wellness Companion</p>
+      <p class="footer-links">
+        <span>Built from the EmotionalWeatherApp Android architecture</span>
+        <span class="meta-sep">•</span>
+        <a href="https://github.com/Nagababu01/Eweather" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
